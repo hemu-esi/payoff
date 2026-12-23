@@ -1,0 +1,40 @@
+name: Run J27 Paper Tracker (Upstox -> Google Sheets)
+
+on:
+  workflow_dispatch:
+    inputs:
+      rebuild_history:
+        description: "Recompute all saved history rows?"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+
+jobs:
+  run-tracker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Upstox Paper Live Tracker v5 (Google Sheets)
+        env:
+          UPSTOX_ACCESS_TOKEN: ${{ secrets.UPSTOX_ACCESS_TOKEN }}
+          SHEET_ID: ${{ secrets.SHEET_ID }}
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+        run: |
+          ARGS=""
+          if [ "${{ github.event.inputs.rebuild_history }}" = "true" ]; then
+            ARGS="$ARGS --rebuild-history"
+          fi
+          python paper_live_tracker_upstox_gsheet_v5.py $ARGS
