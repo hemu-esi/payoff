@@ -1127,6 +1127,59 @@ def _build_strategy_grid(name: str, legs: List[Leg], dates: List[dt.date], ts: d
             }
         }})
 
+    # Navy header styling for Greek blocks, Day-wise table, What-if legs, Leg params, Payoff table & Scenario matrix
+for hdr_row, c1, c2 in [
+    (tot + 4, 1, 11),           # Greeks at entry
+    (g1tot + 4, 1, 11),         # Greeks live
+    (t0 + 1, 1, ccol + 4),      # Day-wise PnL & Greeks
+]:
+    reqs.append({"repeatCell": {
+        "range": _grid_range(sheet_id, hdr_row, c1, hdr_row, c2),
+        "cell": {"userEnteredFormat": {
+            "backgroundColor": _hex("1F3864"),
+            "textFormat": {"bold": True, "foregroundColor": _hex("FFFFFF")},
+            "horizontalAlignment": "CENTER",
+        }},
+        "fields": "userEnteredFormat(backgroundColor,textFormat,horizontalAlignment)",
+    }})
+
+# Grey bold total rows for Greek blocks
+for tr_row in (g1tot, g2tot):
+    reqs.append({"repeatCell": {
+        "range": _grid_range(sheet_id, tr_row, 1, tr_row, 11),
+        "cell": {"userEnteredFormat": {
+            "backgroundColor": _hex("F2F2F2"),
+            "textFormat": {"bold": True},
+        }},
+        "fields": "userEnteredFormat(backgroundColor,textFormat)",
+    }})
+
+# Scenario Matrix & Payoff Panel navy headers (if open_pairs)
+if open_pairs:
+    for hdr_row, c1, c2 in [
+        (HY_HDR, pc, pc + 11),
+        (GR_HDR, pc, pc + 3),
+        (hr_hdr, pc, pc + 13),
+        (g_hdr, pc, pc + 10),
+        (s_hdr, pc, pc + 7),
+        (9, mc, mc + 9),
+    ]:
+        reqs.append({"repeatCell": {
+            "range": _grid_range(sheet_id, hdr_row, c1, hdr_row, c2),
+            "cell": {"userEnteredFormat": {
+                "backgroundColor": _hex("1F3864"),
+                "textFormat": {"bold": True, "foregroundColor": _hex("FFFFFF")},
+                "horizontalAlignment": "CENTER",
+            }},
+            "fields": "userEnteredFormat(backgroundColor,textFormat,horizontalAlignment)",
+        }})
+    # Yellow background for What-if leg input cells
+    reqs.append({"repeatCell": {
+        "range": _grid_range(sheet_id, HY_FIRST, pc, HY_LAST, pc + 6),
+        "cell": {"userEnteredFormat": {"backgroundColor": _hex("FFF2CC")}},
+        "fields": "userEnteredFormat.backgroundColor",
+    }})
+
     return g, reqs, {"first": first, "tot": tot, "n": n}
 
 
