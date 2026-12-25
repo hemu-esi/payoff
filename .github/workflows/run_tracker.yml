@@ -1,4 +1,4 @@
-name: Run J27 Paper Tracker (Upstox -> Google Sheets)
+name: Run PayOff Tracker (Upstox -> Google Sheets)
 
 on:
   workflow_dispatch:
