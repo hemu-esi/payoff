@@ -37,4 +37,4 @@ jobs:
           if [ "${{ github.event.inputs.rebuild_history }}" = "true" ]; then
             ARGS="$ARGS --rebuild-history"
           fi
-          python paper_live_tracker_upstox_gsheet_v9.py $ARGS
+          python paper_live_tracker_upstox_gsheet_v10.py $ARGS
